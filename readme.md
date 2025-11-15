@@ -25,6 +25,12 @@ npm start
 
 That's it! The web app is ready to use.
 
+Note: This release adds a seed dataset to help with identity resolution and reproducibility.
+
+- Seed data: The app loads a seed dataset from public/example_data.csv (vendor, product, and SHA1 hash). Ensure you have created this file with headers: company_name,product_name,sha1. The app will fetch and use this data on startup to seed the resolver. See setup_instructions.md for details on creating this file.
+
+- Deterministic snapshots: The app computes deterministic snapshot IDs when snapshotMode is enabled, ensuring reproducible outputs for the same inputs and dataset.
+
 ### Python CLI Setup
 
 ```bash
@@ -50,15 +56,16 @@ python reputation_recon.py "Slack"
 reputation-recon/
 ├── public/
 │   ├── index.html
-│   └── favicon.ico
+│   ├── favicon.ico
+│   └── example_data.csv        # Seed data for identity resolution (required)
 ├── src/
-│   ├── App.js              # Main React app
-│   ├── index.js            # React entry point
-│   └── index.css           # Global styles
-├── reputation_recon.py     # Python CLI
-├── requirements.txt        # Python dependencies
-├── package.json            # Node.js dependencies
-└── README.md              # This file
+│   ├── App.js                    # Main React app (updated for CSV seed data)
+│   ├── index.js
+│   └── index.css
+├── reputation_recon.py
+├── requirements.txt
+├── package.json
+└── README.md
 ```
 
 ## 🎯 Usage Examples
@@ -68,6 +75,10 @@ reputation-recon/
 2. Enter a product name: "Slack", "Notion", "GitHub", etc.
 3. Click "Assess"
 4. View trust score, CVE details, and alternatives
+
+Notes:
+- You can also enter a SHA1 from the seed CSV to resolve to a vendor/product.
+- If the seed CSV is unavailable, the app will fall back to its URL/vendor heuristics.
 
 ### CLI
 ```bash
@@ -104,8 +115,10 @@ Try these to see different scenarios:
 ## 📊 Features
 
 ✅ **Completely Standalone** - No API keys or external services required  
+✅ Seed data-driven identity resolution (CSV-based)  
 ✅ Real-time CVE data from NVD  
 ✅ CISA KEV threat intelligence  
+✅ Deterministic snapshot IDs when snapshotMode is enabled  
 ✅ Intelligent security analysis (rule-based)  
 ✅ Transparent 0-100 trust scoring  
 ✅ Full citation tracking  
