@@ -4,6 +4,22 @@
 
 This version works completely offline (except for CVE/CISA data fetching which are free public APIs).
 
+> Important: The web app now uses a seed CSV for entity resolution. You must create public/example_data.csv with headers:
+> - company_name
+> - product_name
+> - sha1
+> and populate it with your seed data. The app loads this file on startup to seed the resolver.
+
+## 📥 Step 0: Seed Data Setup (required for seed-based identity resolution)
+
+- Create public/example_data.csv at the root of your React app (same place as public/index.html).
+- Ensure UTF-8 encoding.
+- Example header and row:
+  - company_name,product_name,sha1
+  - Giorgio Tani,PeaZip,bcd9fd198cab024450c1f2d09d83aeeeee6a2a4a
+
+If you don’t want to seed with this data, you can still run the app; seed data simply enables deterministic, seed-based identity resolution.
+
 ## 📥 Step 1: Download All Files
 
 Create a folder structure like this on your computer:
@@ -193,3 +209,13 @@ If you get stuck:
 5. **Remember: No API keys needed for this standalone version!**
 
 **Still stuck?** The web app should work immediately even if CLI has issues. Focus on getting one working first!
+
+Notes:
+- The seed CSV is the primary mechanism for deterministic, reproducible identity resolution and snapshot IDs. See readme.md for how to prepare example_data.csv and how the new snapshotting works (seed data + deterministic hashing).
+
+If you’d like, I can also:
+- Generate a ready-to-paste example_data.csv cleaned from your pasted data
+- Provide a small Node script to pre-convert CSV to SQLite for offline evaluation
+- Add a UI toggle for snapshotMode in App.js
+
+Which would you like next?
